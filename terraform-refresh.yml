@@ -1,0 +1,24 @@
+trigger: none
+pool:
+  name: "Local-Linux"
+steps:
+- task: TerraformTask@5
+  displayName: 'Terraform : init'
+  inputs:
+    command: init
+    workingDirectory: '/home/sachin/myagent/_work/8/s/main'  #here we have to use old path where terraform apply performed
+    environmentServiceNameAzureRM: 2037d4e0-22e8-4b5c-85ae-2e6f1f795ecd
+    backendType: 'azurerm'
+    backendServiceArm: 2037d4e0-22e8-4b5c-85ae-2e6f1f795ecd
+    backendAzureRmResourceGroupName: 'Container-Group-s'        
+    backendAzureRmStorageAccountName: 'storagepipelinesac1'  
+    backendAzureRmContainerName: 'sac-b11'     
+    backendAzureRmKey: 'terraform.tfstate'              
+- task: TerraformTask@5
+  displayName: 'Terraform : refresh'
+  inputs:
+    provider: 'azurerm'
+    command: 'custom'
+    customCommand: 'refresh'
+    workingDirectory: '/home/sachin/myagent/_work/8/s/main'    #here we have to use old path where terraform apply performed 
+    environmentServiceNameAzureRM: 2037d4e0-22e8-4b5c-85ae-2e6f1f795ecd
